@@ -15,7 +15,6 @@ public abstract class Individual implements Comparable<Individual>
 	protected Fitness fit;
     public double fitnessValue = 0;
     public int[] chromosome;
-	public int alleleRange = 0;
 	
 	protected Environment env;
 	protected char[][] actualMap;

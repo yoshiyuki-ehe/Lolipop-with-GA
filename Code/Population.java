@@ -58,7 +58,7 @@ public class Population
     private void refreshGeneration()
 	{
         Arrays.sort(populationArray);
-		if (bestIndividual.compareTo(populationArray[0]) > 1) bestIndividual = populationArray[0];
+		if (bestIndividual.compareTo(populationArray[0]) > 0) bestIndividual = populationArray[0];
         computeFitnessPrefixSum();
         generation++;
     }
