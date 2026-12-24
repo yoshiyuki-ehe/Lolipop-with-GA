@@ -23,10 +23,6 @@ public class LollipopsRunner
 	public void run()
 	{
 		while (!ter.shouldTerminate()) pop.populateWithNextGeneration();
-	}
-	
-	public double res()
-	{
-		return pop.bestIndividual.fitnessValue;
+		// setelah run selesai informasi informasi seperti fitness individu terbaik dapat diakses dari Population
 	}
 }
