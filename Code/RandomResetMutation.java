@@ -5,8 +5,7 @@ public class RandomResetMutation extends Mutation
 	@Override
 	protected Individual mutate(Individual ind)
 	{
-		// array chromosome tidak diclone karena individual yang tidak dimutasi tidak akan dipakai lagi
-		int[] mutation = ind.chromosome;
+		int[] mutation = ind.chromosome.clone();
 		// ambil random index
 		int dex = rand.nextInt(mutation.length);
 		int alleleRange = ind.getAlleleRange();

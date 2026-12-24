@@ -22,8 +22,8 @@ public class RandomRectangleCrossover extends Crossover
 				parentA.coordinates[i].row <= down && parentA.coordinates[i].col <= right)
 			{
 				childA[i] = parentB.chromosome[i];
+				childB[i] = parentA.chromosome[i];
 			}
-			else childB[i] = parentA.chromosome[i];
 		}
 		
 		return new Individual[] {parentA.createFromChromosome(childA), parentA.createFromChromosome(childB)};

@@ -25,13 +25,12 @@ public class QuadrantCrossover extends Crossover
 		
 		for (int i = 0; i < childA.length; i++)
 		{
-			// jika gen berada di kiri atas atau kanan bawah berikan gen parentB ke childA
-			if (parentA.coordinates[i].row < midHeight == parentA.coordinates[i].col < midWidth)
+			// jika gen berada kuadran 2 atau 3 tukar gen childA dan childB
+			if (parentA.coordinates[i].row < midHeight != parentA.coordinates[i].col < midWidth)
 			{
 				childA[i] = parentB.chromosome[i];
+				childB[i] = parentA.chromosome[i];
 			}
-			// jika tidak berikan gen parentA ke childB
-			else childB[i] = parentA.chromosome[i];
 		}
 		
 		return new Individual[] {parentA.createFromChromosome(childA), parentA.createFromChromosome(childB)};
