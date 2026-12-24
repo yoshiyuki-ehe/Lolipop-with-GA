@@ -13,8 +13,9 @@ public abstract class Individual implements Comparable<Individual>
 	// objective value tidak disimpan karena hanya menyimpan nilai biner, valid atau tidak
 	// fitnessValue didesain agar dapat digunakan untuk menentukan validitas posisi 
 	protected Fitness fit;
-    public double fitnessValue;
+    public double fitnessValue = 0;
     public int[] chromosome;
+	public int alleleRange = 0;
 	
 	protected Environment env;
 	protected char[][] actualMap;
@@ -22,12 +23,6 @@ public abstract class Individual implements Comparable<Individual>
 	protected Point[] coordinates;
 	
 	protected Random rand;
-    
-	// constructor kosong untuk kondisi sementara sebelum inisialisasi chromosome
-	public Individual()
-	{
-		fitnessValue = 0;
-	}
 
     @Override
     public int compareTo(Individual other)
@@ -184,4 +179,5 @@ public abstract class Individual implements Comparable<Individual>
 	public abstract Individual createTemplate(Fitness fit, Environment env, Random rand);
 	public abstract Individual createRandom();
 	public abstract Individual createFromChromosome(int[] chromosome);
+	public abstract int getAlleleRange();
 }
