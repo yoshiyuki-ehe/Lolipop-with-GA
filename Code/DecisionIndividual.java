@@ -189,4 +189,10 @@ public class DecisionIndividual extends Individual
 	{
 		return new DecisionIndividual(fit, env, rand, coordinates, chromosome);
 	}
+	
+	@Override
+	public int getAlleleRange()
+	{
+		return 5;
+	}
 }

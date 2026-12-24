@@ -179,4 +179,10 @@ public class SymbolIndividual extends Individual
 	{
 		return new SymbolIndividual(fit, env, rand, coordinates, chromosome);
 	}
+	
+	@Override
+	public int getAlleleRange()
+	{
+		return 4;
+	}
 }
