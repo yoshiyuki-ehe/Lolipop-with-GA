@@ -1,0 +1,10 @@
+20010911
+30
+50
+15
+0.001
+Global seed
+Number of seeds per map
+Evaluation budget multiplier
+Minimum generations
+Minimum relative change (for stagnation calculation)

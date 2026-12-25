@@ -1,0 +1,10 @@
+0
+0
+0
+0
+0
+Chromosome Encoding=[SymbolIndividual, DecisionIndividual]
+Fitness Function=[LinearPenaltyFitness, QuadraticPenaltyFitness]
+Parent Selection=[ParentSelectionByFitness, ParentSelectionByRank]
+Crossover=[RandomRectangleCrossover, QuadrantCrossover]
+Mutation=[RandomResetMutation]
