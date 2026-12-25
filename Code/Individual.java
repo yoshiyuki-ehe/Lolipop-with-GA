@@ -124,7 +124,8 @@ public abstract class Individual implements Comparable<Individual>
 		fitnessValue = fit.calculateFitness(violations + 1);
     }
 	
-	// fungsi untuk memastikan semua 
+	// fungsi untuk melengkapi semua Lollipop pada peta
+	// (atau abaikan) jika posisi Lollipop lain menghalangi pilihan Lollipop tersebut
 	protected char[][] pickADir(boolean[][] marked)
 	{
 		char[][] res = new char[env.mapHeight][env.mapWidth];
@@ -150,32 +151,41 @@ public abstract class Individual implements Comparable<Individual>
 					
 					// pilih arah
 					decision = env.pickDir[i][j][rand.nextInt(env.pickDir[i][j].length)];
-					switch (env.precomputedMap[i][j])
-					{
-						case 'O' -> k = 0;
-						case '|' -> k = 1;
-						case '-' -> k = 2;
-					}
-					// pasang simbol yang dipilih
-					res[i + dir[decision][0]][j + dir[decision][1]] = putSymbol[k][decision];
 					
-					// tandai petak di sekitar simbol yang baru saja dipasang pasti kosong
+					// cek jika pasangan pada arah tersebut menyentuh pasangan yang sudah dipasang sebelumnya
 					for (k = 0; k < 3; k++)
 					{
 						Point far = new Point(i + check[decision][k][0], j + check[decision][k][1]);
-						if (far.row >= 0 && far.col >= 0 && far.row < res.length && far.col < res[0].length)
+						if (far.row >= 0 && far.col >= 0 && far.row < res.length && far.col < res[0].length
+							&& res[far.row][far.col] > ' ') k = 3;
+					}
+					
+					// k = 4 menandakan Lollipop bersentuhan sehingga decision dibatalkan (simbol dibiarkan sendiri)
+					if (k == 3)
+					{
+						switch (env.precomputedMap[i][j])
 						{
-							marked[far.row][far.col] = true;
+							case 'O' -> k = 0;
+							case '|' -> k = 1;
+							case '-' -> k = 2;
+						}
+						// pasang simbol yang dipilih
+						res[i + dir[decision][0]][j + dir[decision][1]] = putSymbol[k][decision];
+						
+						// tandai petak di sekitar simbol yang baru saja dipasang pasti kosong
+						for (k = 0; k < 3; k++)
+						{
+							Point far = new Point(i + check[decision][k][0], j + check[decision][k][1]);
+							if (far.row >= 0 && far.col >= 0 && far.row < res.length && far.col < res[0].length)
+							{
+								marked[far.row][far.col] = true;
+							}
 						}
 					}
 				}
-				else if (env.precomputedMap[i][j] >= ' ')
-				{
-					res[i][j] = env.precomputedMap[i][j];
-				}
+				else if (env.precomputedMap[i][j] >= ' ') res[i][j] = env.precomputedMap[i][j];
 			}
 		}
-		
 		return res;
 	}
 	
