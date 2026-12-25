@@ -59,8 +59,7 @@ public class TesterTools
     public static void initializeSeeds(Random rand, int n)
     {
         seeds = new int[n];
-        // referensi: kode pada pdf Tugas Pak Lionov membatasi seed pada rentang [0,65536]
-        for (int i = 0; i < n; i++) seeds[i] = rand.nextInt(65537);
+        for (int i = 0; i < n; i++) seeds[i] = rand.nextInt();
     }
 
     public static void readMaps() throws Exception
@@ -79,7 +78,6 @@ public class TesterTools
             n = Integer.parseInt(st.nextToken().trim());
             // m tidak benar benar dibutuhkan karena banyak kolom langsung dibaca dari jumlah karakter di baris
             st.nextToken();
-            p = Integer.parseInt(st.nextToken().trim());
 
             char[][] map = new char[n][];
             for (i = 0; i < n; i++) map[i] = br.readLine().trim().toCharArray();
@@ -111,9 +109,9 @@ public class TesterTools
 
     public static int determineEvaluationBudget(Environment map, Individual encoding)
     {
-		// hasil chat saya dengan Gemini
+		// referensi: chat saya dengan Gemini
 		// evaluationBudget = c * n * k
-		// c = hyperparameter (Gemini menyarankan 50)
+		// c = budget multiplier (Gemini menyarankan 50)
 		// n = banyaknya sel yang belum pasti nilainya
 		// k = banyaknya allele valid pada chromosome encoding
 		
@@ -125,42 +123,38 @@ public class TesterTools
 
     public static int determineMaxStagnantGenerations(int populationSize, int evaluationBudget)
     {
-        // hasil chat saya dengan Gemini
+        // referensi: chat saya dengan Gemini
 		// maxStagnantGenerations = max(minGenerations, floor((0.2 * evaluationBudget) / populationSize))
 		return Math.max(minGenerations, evaluationBudget / (5 * populationSize));
     }
 
     public static void writeVerboseToFile(String fileName, ModelTestData[] data) throws IOException
-    {
-		// delete file di lokasi tersebut jika ada
-        new File(resultsPath + "/" + fileName).delete();
+    {		
         FileWriter fw = new FileWriter(resultsPath + "/" + fileName);
         // Baris Header file CSV
-        fw.append("Chromosome Encoding,Fitness Function,Parent Selection,Crossover,Mutation,Population Size,Crossover Rate,Mutation Rate,Elitism Rate,Map,Seed,Result");
+        fw.append("Chromosome Encoding,Fitness Function,Parent Selection,Crossover,Mutation,Population Size,Crossover Rate,Mutation Rate,Elitism Rate,Map,Seed,Violations");
 
         for (ModelTestData model : data) fw.append(model.outputVerbose());
 
         fw.close();
     }
 
-    public static void writeBestToFile(String fileName, ModelTestData[] data) throws IOException
+    public static void writeSummaryToFile(String fileName, ModelTestData[] data) throws IOException
     {
-        new File(resultsPath + "/" + fileName).delete();
         FileWriter fw = new FileWriter(resultsPath + "/" + fileName);
-        fw.append("Chromosome Encoding,Fitness Function,Parent Selection,Crossover,Mutation,Population Size,Crossover Rate,Mutation Rate,Elitism Rate,Map,Best Result");
+        fw.append("Chromosome Encoding,Fitness Function,Parent Selection,Crossover,Mutation,Population Size,Crossover Rate,Mutation Rate,Elitism Rate,Map,Success Count,Solved,Total Violations");
 
-        for (ModelTestData model : data) fw.append(model.outputBest());
+        for (ModelTestData model : data) fw.append(model.outputSummary());
 
         fw.close();
     }
-
-    public static void writeOverallMeanToFile(String fileName, ModelTestData[] data) throws IOException
+	
+	public static void writeOverallPerformanceToFile(String fileName, ModelTestData[] data) throws IOException
     {
-        new File(resultsPath + "/" + fileName).delete();
         FileWriter fw = new FileWriter(resultsPath + "/" + fileName);
-        fw.append("Chromosome Encoding,Fitness Function,Parent Selection,Crossover,Mutation,Population Size,Crossover Rate,Mutation Rate,Elitism Rate,Overall Mean");
+        fw.append("Chromosome Encoding,Fitness Function,Parent Selection,Crossover,Mutation,Population Size,Crossover Rate,Mutation Rate,Elitism Rate,Total Successes,Solved Maps,Total Violations");
 
-        for (ModelTestData model : data) fw.append("\n" + model.csvTemplate + "," + model.overallMean);
+        for (ModelTestData model : data) fw.append("\n" + model.csvTemplate + "," + model.totalSuccesses + "," + model.numberOfSolvedMaps + "," + model.totalViolations);
 
         fw.close();
     }

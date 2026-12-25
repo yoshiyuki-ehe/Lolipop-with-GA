@@ -32,7 +32,8 @@ public class FullParameterTermination implements Termination
 
         bestFitness = Math.max(bestFitness, currentBestFitness);
 
-        return population.evaluationSpent >= evaluationBudget || stagnantCount >= maxStagnantGenerations;
+		// berhenti jika solusi sudah ditemukan, evaluation budget habis, atau stagnasi melebihi batas kesabaran
+        return bestFitness == 1 || population.evaluationSpent >= evaluationBudget || stagnantCount >= maxStagnantGenerations;
     }
 	
 	@Override

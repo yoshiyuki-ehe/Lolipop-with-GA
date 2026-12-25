@@ -14,6 +14,7 @@ public abstract class Individual implements Comparable<Individual>
 	// fitnessValue didesain agar dapat digunakan untuk menentukan validitas posisi 
 	protected Fitness fit;
     public double fitnessValue = 0;
+	public int violations = 0;
     public int[] chromosome;
 	
 	protected Environment env;
@@ -32,7 +33,6 @@ public abstract class Individual implements Comparable<Individual>
 
     protected void evaluate()
 	{
-	    int violations = 0;
 		int neighbours;
 		// k = 0 untuk menghindari variable k might not have been initialized
 	    int i, j, k = 0, l, m;
@@ -46,6 +46,7 @@ public abstract class Individual implements Comparable<Individual>
 				// jika ada simbol pasti di precomputedMap yang berbeda dengan pada actualMap pasti konfigurasi invalid
 			    if (actualMap[i][j] != env.precomputedMap[i][j] && env.precomputedMap[i][j] > '\u0001')
 				{
+					violations = 1000;
 					fitnessValue = 0.00001;
 					return;
 				}
@@ -71,6 +72,7 @@ public abstract class Individual implements Comparable<Individual>
 							{
 								if (actualMap[scan.row][scan.col] != putSymbol[k][l])
 								{
+									violations = 1000;
 									fitnessValue = 0.00001;
 									return;
 								}
@@ -78,6 +80,7 @@ public abstract class Individual implements Comparable<Individual>
 								// atau sebuah lingkaran terhubung ke lebih dari satu batang
 								if (++neighbours > 1)
 								{
+									violations = 1000;
 									fitnessValue = 0.00001;
 									return;
 								}
@@ -117,10 +120,12 @@ public abstract class Individual implements Comparable<Individual>
 		// violations pasti genap karena setiap pasangan yang berhadapan pasti dihitung 2 kali
 		// bagi 2 kemudian tambah 1 untuk mencegah division by 0
 		// jika violations = 0 pasti fitness = 1 (max fitness)
-		fitnessValue = fit.calculateFitness(violations / 2 + 1);
+		violations /= 2;
+		fitnessValue = fit.calculateFitness(violations + 1);
     }
 	
-	// fungsi untuk memastikan semua 
+	// fungsi untuk melengkapi semua Lollipop pada peta
+	// (atau abaikan) jika posisi Lollipop lain menghalangi pilihan Lollipop tersebut
 	protected char[][] pickADir(boolean[][] marked)
 	{
 		char[][] res = new char[env.mapHeight][env.mapWidth];
@@ -146,32 +151,41 @@ public abstract class Individual implements Comparable<Individual>
 					
 					// pilih arah
 					decision = env.pickDir[i][j][rand.nextInt(env.pickDir[i][j].length)];
-					switch (env.precomputedMap[i][j])
-					{
-						case 'O' -> k = 0;
-						case '|' -> k = 1;
-						case '-' -> k = 2;
-					}
-					// pasang simbol yang dipilih
-					res[i + dir[decision][0]][j + dir[decision][1]] = putSymbol[k][decision];
 					
-					// tandai petak di sekitar simbol yang baru saja dipasang pasti kosong
+					// cek jika pasangan pada arah tersebut menyentuh pasangan yang sudah dipasang sebelumnya
 					for (k = 0; k < 3; k++)
 					{
 						Point far = new Point(i + check[decision][k][0], j + check[decision][k][1]);
-						if (far.row >= 0 && far.col >= 0 && far.row < res.length && far.col < res[0].length)
+						if (far.row >= 0 && far.col >= 0 && far.row < res.length && far.col < res[0].length
+							&& res[far.row][far.col] > ' ') k = 3;
+					}
+					
+					// k = 4 menandakan Lollipop bersentuhan sehingga decision dibatalkan (simbol dibiarkan sendiri)
+					if (k == 3)
+					{
+						switch (env.precomputedMap[i][j])
 						{
-							marked[far.row][far.col] = true;
+							case 'O' -> k = 0;
+							case '|' -> k = 1;
+							case '-' -> k = 2;
+						}
+						// pasang simbol yang dipilih
+						res[i + dir[decision][0]][j + dir[decision][1]] = putSymbol[k][decision];
+						
+						// tandai petak di sekitar simbol yang baru saja dipasang pasti kosong
+						for (k = 0; k < 3; k++)
+						{
+							Point far = new Point(i + check[decision][k][0], j + check[decision][k][1]);
+							if (far.row >= 0 && far.col >= 0 && far.row < res.length && far.col < res[0].length)
+							{
+								marked[far.row][far.col] = true;
+							}
 						}
 					}
 				}
-				else if (env.precomputedMap[i][j] >= ' ')
-				{
-					res[i][j] = env.precomputedMap[i][j];
-				}
+				else if (env.precomputedMap[i][j] >= ' ') res[i][j] = env.precomputedMap[i][j];
 			}
 		}
-		
 		return res;
 	}
 	
