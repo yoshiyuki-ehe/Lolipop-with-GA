@@ -1,0 +1,8 @@
+50
+0.8
+0.01
+0.4
+Population Size
+Crossover Rate
+Mutation Rate
+Elitism Rate
