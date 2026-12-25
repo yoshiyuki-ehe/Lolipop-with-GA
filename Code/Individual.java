@@ -14,6 +14,7 @@ public abstract class Individual implements Comparable<Individual>
 	// fitnessValue didesain agar dapat digunakan untuk menentukan validitas posisi 
 	protected Fitness fit;
     public double fitnessValue = 0;
+	public int violations = 0;
     public int[] chromosome;
 	
 	protected Environment env;
@@ -32,7 +33,6 @@ public abstract class Individual implements Comparable<Individual>
 
     protected void evaluate()
 	{
-	    int violations = 0;
 		int neighbours;
 		// k = 0 untuk menghindari variable k might not have been initialized
 	    int i, j, k = 0, l, m;
@@ -46,6 +46,7 @@ public abstract class Individual implements Comparable<Individual>
 				// jika ada simbol pasti di precomputedMap yang berbeda dengan pada actualMap pasti konfigurasi invalid
 			    if (actualMap[i][j] != env.precomputedMap[i][j] && env.precomputedMap[i][j] > '\u0001')
 				{
+					violations = 1000;
 					fitnessValue = 0.00001;
 					return;
 				}
@@ -71,6 +72,7 @@ public abstract class Individual implements Comparable<Individual>
 							{
 								if (actualMap[scan.row][scan.col] != putSymbol[k][l])
 								{
+									violations = 1000;
 									fitnessValue = 0.00001;
 									return;
 								}
@@ -78,6 +80,7 @@ public abstract class Individual implements Comparable<Individual>
 								// atau sebuah lingkaran terhubung ke lebih dari satu batang
 								if (++neighbours > 1)
 								{
+									violations = 1000;
 									fitnessValue = 0.00001;
 									return;
 								}
@@ -117,7 +120,8 @@ public abstract class Individual implements Comparable<Individual>
 		// violations pasti genap karena setiap pasangan yang berhadapan pasti dihitung 2 kali
 		// bagi 2 kemudian tambah 1 untuk mencegah division by 0
 		// jika violations = 0 pasti fitness = 1 (max fitness)
-		fitnessValue = fit.calculateFitness(violations / 2 + 1);
+		violations /= 2;
+		fitnessValue = fit.calculateFitness(violations + 1);
     }
 	
 	// fungsi untuk memastikan semua 

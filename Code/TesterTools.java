@@ -113,7 +113,7 @@ public class TesterTools
     {
 		// hasil chat saya dengan Gemini
 		// evaluationBudget = c * n * k
-		// c = hyperparameter (Gemini menyarankan 50)
+		// c = budget multiplier (Gemini menyarankan 50)
 		// n = banyaknya sel yang belum pasti nilainya
 		// k = banyaknya allele valid pada chromosome encoding
 		
@@ -136,7 +136,7 @@ public class TesterTools
         new File(resultsPath + "/" + fileName).delete();
         FileWriter fw = new FileWriter(resultsPath + "/" + fileName);
         // Baris Header file CSV
-        fw.append("Chromosome Encoding,Fitness Function,Parent Selection,Crossover,Mutation,Population Size,Crossover Rate,Mutation Rate,Elitism Rate,Map,Seed,Result");
+        fw.append("Chromosome Encoding,Fitness Function,Parent Selection,Crossover,Mutation,Population Size,Crossover Rate,Mutation Rate,Elitism Rate,Map,Seed,Violations");
 
         for (ModelTestData model : data) fw.append(model.outputVerbose());
 
@@ -147,20 +147,9 @@ public class TesterTools
     {
         new File(resultsPath + "/" + fileName).delete();
         FileWriter fw = new FileWriter(resultsPath + "/" + fileName);
-        fw.append("Chromosome Encoding,Fitness Function,Parent Selection,Crossover,Mutation,Population Size,Crossover Rate,Mutation Rate,Elitism Rate,Map,Best Result");
+        fw.append("Chromosome Encoding,Fitness Function,Parent Selection,Crossover,Mutation,Population Size,Crossover Rate,Mutation Rate,Elitism Rate,Map,Success Sum, Solved, Violation Sum");
 
-        for (ModelTestData model : data) fw.append(model.outputBest());
-
-        fw.close();
-    }
-
-    public static void writeOverallMeanToFile(String fileName, ModelTestData[] data) throws IOException
-    {
-        new File(resultsPath + "/" + fileName).delete();
-        FileWriter fw = new FileWriter(resultsPath + "/" + fileName);
-        fw.append("Chromosome Encoding,Fitness Function,Parent Selection,Crossover,Mutation,Population Size,Crossover Rate,Mutation Rate,Elitism Rate,Overall Mean");
-
-        for (ModelTestData model : data) fw.append("\n" + model.csvTemplate + "," + model.overallMean);
+        for (ModelTestData model : data) fw.append(model.outputSummary());
 
         fw.close();
     }
