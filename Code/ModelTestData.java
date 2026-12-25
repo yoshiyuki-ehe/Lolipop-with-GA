@@ -7,12 +7,12 @@ public class ModelTestData implements Comparable<ModelTestData>
     public final double mutationRate;
     public final double elitismRate;
 
-    private Individual[][] results;
-    private int[] violationCount;
-	private int[] successCount;
-	private int totalViolations;
-	private int totalSuccesses;
-	private int numberOfSolvedMaps;
+    public Individual[][] results;
+    public int[] violationCount;
+	public int[] successCount;
+	public int totalViolations;
+	public int totalSuccesses;
+	public int numberOfSolvedMaps;
 
     public ModelTestData(int chromosomeCode, int fitnessCode, int parentSelectionCode, int crossoverCode, int mutationCode,
         int populationSize, double crossoverRate, double mutationRate, double elitismRate, Individual[][] results)

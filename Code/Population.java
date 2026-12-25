@@ -74,20 +74,27 @@ public class Population
 	{
         int i = 0, j;
         // looping dibuat dengan asumsi tidak pernah infinite loop yang disebabkan penciptaan Individual invalid
-        while (i < culledGenSize)
+		while (i < culledGenSize)
 		{
-            Individual[] selectedParents = ps.selectParents(this, 2);
-            Individual[] children = cs.tryCrossover(selectedParents[0], selectedParents[1]);
-            
-            // mengambil asumsi constructor langsung menghitung fitnessValue
-            for (j = 0; j < children.length && i + j < culledGenSize; j++) nextGen[i + j] = mut.tryMutate(children[j]);
-            i += children.length;
-        }
+			Individual[] selectedParents = ps.selectParents(this, 2);
+			Individual[] children = cs.tryCrossover(selectedParents[0], selectedParents[1]);
+			
+			// crossover berhasil jika anak bukan objek parent yang sama
+			// kedua anak sudah dievaluasi meskipun salah satunya mungkin tidak dipakai
+			if (children[0] != selectedParents[0]) evaluationSpent += children.length;
+			
+			for (j = 0; j < children.length && i + j < culledGenSize; j++)
+			{
+				nextGen[i + j] = mut.tryMutate(children[j]);
+				// mutasi berhasil jika menghasilkan objek baru
+				// mutasi yang berhasil memanggil evaluate()
+				if (nextGen[i + j] != children[j]) evaluationSpent++;
+			}
+			i += children.length;
+		}
 
         // ganti Individu non-elit dengan generasi selanjutnya
         for (i = 0; i < culledGenSize; i++) populationArray[elitismCount + i] = nextGen[i];
-		// update jumlah evaluasi yang dilakukan
-		evaluationSpent += culledGenSize;
         refreshGeneration();
     }
 }
