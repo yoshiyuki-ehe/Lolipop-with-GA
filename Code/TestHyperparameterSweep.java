@@ -67,6 +67,8 @@ public class TestHyperparameterSweep
         for (i = 0; i < nPopulation; i++)
 		{
 			Individual[][] res = new Individual[mapNames.length][seeds.length];
+            int[][] generationRan = new int[mapNames.length][seeds.length];
+            String[][] terminationCondition = new String[mapNames.length][seeds.length];
             for (j = 0; j < mapNames.length; j++)
 			{
                 for (k = 0; k < seeds.length; k++)
@@ -80,11 +82,13 @@ public class TestHyperparameterSweep
 					runner.run();
 
                     res[j][k] = runner.pop.bestIndividual;
+                    generationRan[j][k] = runner.pop.generation;
+                    terminationCondition[j][k] = runner.ter.terminationCondition();
                 }
             }
 
             populationTest[i] = new ModelTestData(encodingCode, fitnessCode, selectionCode, crossoverCode, mutationCode,
-                hyperparamPopulation[i], refCsRate, refMutRate, refElitism, res);
+                hyperparamPopulation[i], refCsRate, refMutRate, refElitism, res, generationRan, terminationCondition);
         }
         TesterTools.writeVerboseToFile("TestPopulation.csv", populationTest);
         Arrays.sort(populationTest);
@@ -99,6 +103,8 @@ public class TestHyperparameterSweep
         for (i = 0; i < nCrossover; i++)
 		{
 			Individual[][] res = new Individual[mapNames.length][seeds.length];
+            int[][] generationRan = new int[mapNames.length][seeds.length];
+            String[][] terminationCondition = new String[mapNames.length][seeds.length];
             for (j = 0; j < mapNames.length; j++)
 			{
                 for (k = 0; k < seeds.length; k++)
@@ -112,11 +118,13 @@ public class TestHyperparameterSweep
 					runner.run();
 
                     res[j][k] = runner.pop.bestIndividual;
+                    generationRan[j][k] = runner.pop.generation;
+                    terminationCondition[j][k] = runner.ter.terminationCondition();
                 }
             }
 
             crossoverTest[i] = new ModelTestData(encodingCode, fitnessCode, selectionCode, crossoverCode, mutationCode,
-                refPopSize, hyperparamCrossover[i], refMutRate, refElitism, res);
+                refPopSize, hyperparamCrossover[i], refMutRate, refElitism, res, generationRan, terminationCondition);
         }
         TesterTools.writeVerboseToFile("TestCrossoverSweep.csv", crossoverTest);
         Arrays.sort(crossoverTest);
@@ -132,6 +140,8 @@ public class TestHyperparameterSweep
         for (i = 0; i < nMutation; i++)
 		{
 			Individual[][] res = new Individual[mapNames.length][seeds.length];
+            int[][] generationRan = new int[mapNames.length][seeds.length];
+            String[][] terminationCondition = new String[mapNames.length][seeds.length];
             for (j = 0; j < mapNames.length; j++)
 			{
                 for (k = 0; k < seeds.length; k++)
@@ -145,11 +155,13 @@ public class TestHyperparameterSweep
 					runner.run();
 
                     res[j][k] = runner.pop.bestIndividual;
+                    generationRan[j][k] = runner.pop.generation;
+                    terminationCondition[j][k] = runner.ter.terminationCondition();
                 }
             }
 
             mutationTest[i] = new ModelTestData(encodingCode, fitnessCode, selectionCode, crossoverCode, mutationCode,
-                refPopSize, refCsRate, hyperparamMutation[i], refElitism, res);
+                refPopSize, refCsRate, hyperparamMutation[i], refElitism, res, generationRan, terminationCondition);
         }
         TesterTools.writeVerboseToFile("TestMutationSweep.csv", mutationTest);
         Arrays.sort(mutationTest);
@@ -165,6 +177,8 @@ public class TestHyperparameterSweep
         for (i = 0; i < nElitism; i++)
 		{
 			Individual[][] res = new Individual[mapNames.length][seeds.length];
+            int[][] generationRan = new int[mapNames.length][seeds.length];
+            String[][] terminationCondition = new String[mapNames.length][seeds.length];
             for (j = 0; j < mapNames.length; j++)
 			{
                 for (k = 0; k < seeds.length; k++)
@@ -178,11 +192,13 @@ public class TestHyperparameterSweep
 					runner.run();
 
                     res[j][k] = runner.pop.bestIndividual;
+                    generationRan[j][k] = runner.pop.generation;
+                    terminationCondition[j][k] = runner.ter.terminationCondition();
                 }
             }
 
             elitismTest[i] = new ModelTestData(encodingCode, fitnessCode, selectionCode, crossoverCode, mutationCode,
-                refPopSize, refCsRate, refMutRate, hyperparamElitism[i], res);
+                refPopSize, refCsRate, refMutRate, hyperparamElitism[i], res, generationRan, terminationCondition);
         }
         TesterTools.writeVerboseToFile("TestElitismSweep.csv", elitismTest);
         Arrays.sort(elitismTest);
