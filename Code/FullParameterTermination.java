@@ -40,11 +40,11 @@ public class FullParameterTermination implements Termination
             return true;
         }
         else if (population.evaluationSpent >= evaluationBudget) {
-            terminationCondition = "Stagnation";
+            terminationCondition = "EvalCap";
             return true;
         }
         else if (stagnantCount >= maxStagnantGenerations) {
-            terminationCondition = "EvaluationBudgetSpent";
+            terminationCondition = "Stagnation";
             return true;
         }
         else {
