@@ -14,13 +14,20 @@ public class ModelTestData implements Comparable<ModelTestData>
 	public int totalSuccesses;
 	public int numberOfSolvedMaps;
 
+    public int[][] generationRan;
+    public String[][] terminationCondition;
+
     public ModelTestData(int chromosomeCode, int fitnessCode, int parentSelectionCode, int crossoverCode, int mutationCode,
-        int populationSize, double crossoverRate, double mutationRate, double elitismRate, Individual[][] results)
+        int populationSize, double crossoverRate, double mutationRate, double elitismRate, Individual[][] results,
+        int[][] generationRan, String[][] terminationCondition)
     {
         this.populationSize = populationSize;
         this.crossoverRate = crossoverRate;
         this.mutationRate = mutationRate;
         this.elitismRate = elitismRate;
+
+        this.generationRan = generationRan;
+        this.terminationCondition = terminationCondition;
         
         this.results = results;
         csvTemplate = TesterTools.chromosomeEncodings[chromosomeCode].getClass().getSimpleName() + "," +
@@ -71,7 +78,7 @@ public class ModelTestData implements Comparable<ModelTestData>
             for (j = 0; j < results[i].length; j++)
             {
                 res.append("\n" + csvTemplate + "," + TesterTools.mapNames[i] + "," + TesterTools.seeds[j] + ","
-					+ results[i][j].violations);
+					+ results[i][j].violations + "," + generationRan[i][j] + "," + terminationCondition[i][j]);
             }
         }
 
@@ -87,7 +94,7 @@ public class ModelTestData implements Comparable<ModelTestData>
             for (j = 0; j < results[i].length; j++)
             {
                 res.append("\n" + TesterTools.mapNames[i] + "," + TesterTools.seeds[j] + ","
-					+ results[i][j].violations);
+					+ results[i][j].violations + "," + generationRan[i][j] + "," + terminationCondition[i][j]);
             }
         }
 

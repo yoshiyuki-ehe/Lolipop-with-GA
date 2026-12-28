@@ -132,7 +132,7 @@ public class TesterTools
     {		
         FileWriter fw = new FileWriter(resultsPath + "/" + fileName);
         // Baris Header file CSV
-        fw.append("Chromosome Encoding,Fitness Function,Parent Selection,Crossover,Mutation,Population Size,Crossover Rate,Mutation Rate,Elitism Rate,Map,Seed,Violations");
+        fw.append("Chromosome Encoding,Fitness Function,Parent Selection,Crossover,Mutation,Population Size,Crossover Rate,Mutation Rate,Elitism Rate,Map,Seed,Violations,Generations Ran,Termination Condition");
 
         for (ModelTestData model : data) fw.append(model.outputVerbose());
 

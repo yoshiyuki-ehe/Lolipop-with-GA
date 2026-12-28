@@ -6,9 +6,11 @@ public class FullParameterTermination implements Termination
     private double bestFitness;
 	private int evaluationBudget;
     private int stagnantCount;
+    private String terminationCondition;
 
 	// constructor kosong untuk generator
 	public FullParameterTermination() {}
+    
 
     public FullParameterTermination(Population population, int maxStagnantGenerations, double minRelativeChange, int evaluationBudget)
 	{
@@ -33,7 +35,21 @@ public class FullParameterTermination implements Termination
         bestFitness = Math.max(bestFitness, currentBestFitness);
 
 		// berhenti jika solusi sudah ditemukan, evaluation budget habis, atau stagnasi melebihi batas kesabaran
-        return bestFitness == 1 || population.evaluationSpent >= evaluationBudget || stagnantCount >= maxStagnantGenerations;
+        if (bestFitness == 1) {
+            terminationCondition = "Solved";
+            return true;
+        }
+        else if (population.evaluationSpent >= evaluationBudget) {
+            terminationCondition = "EvalCap";
+            return true;
+        }
+        else if (stagnantCount >= maxStagnantGenerations) {
+            terminationCondition = "Stagnation";
+            return true;
+        }
+        else {
+            return false;
+        }
     }
 	
 	@Override
@@ -41,4 +57,9 @@ public class FullParameterTermination implements Termination
 	{
 		return new FullParameterTermination(population, maxStagnantGenerations, minRelativeChange, evaluationBudget);
 	}
+
+    @Override
+    public String terminationCondition() {
+        return terminationCondition;
+    }
 }

@@ -64,6 +64,8 @@ public class TestAllHyperparameters
                     for (l = 0; l < nElitism; l++)
                     {
 						Individual[][] res = new Individual[mapNames.length][seeds.length];
+                        int[][] generationRan = new int[mapNames.length][seeds.length];
+                        String[][] terminationCondition = new String[mapNames.length][seeds.length];
                         for (m = 0; m < mapNames.length; m++)
 						{
                             for (n = 0; n < seeds.length; n++)
@@ -78,13 +80,15 @@ public class TestAllHyperparameters
 								runner.run();
                             
                                 res[m][n] = runner.pop.bestIndividual;
+                                generationRan[m][n] = runner.pop.generation;
+                                terminationCondition[m][n] = runner.ter.terminationCondition();
                             }
                         }
 
                         model[i * nCrossover * nMutation * nElitism +
                             j * nMutation * nElitism + k * nElitism + l] =
                             new ModelTestData(encodingCode, fitnessCode, selectionCode, crossoverCode, mutationCode,
-                        hyperparamPopulation[i], hyperparamCrossover[j], hyperparamMutation[k], hyperparamElitism[l], res);
+                        hyperparamPopulation[i], hyperparamCrossover[j], hyperparamMutation[k], hyperparamElitism[l], res, generationRan, terminationCondition);
                     }
                 }
             }
